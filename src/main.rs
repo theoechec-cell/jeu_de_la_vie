@@ -3,6 +3,7 @@ fn main() {
     exo2();
     exo3tableau();
     exo4tableau();
+    fctiteree();
     let vivante = true;
     let voisins = 3;
     if ((vivante) && (voisins == 3 || voisins == 2)) || ((!vivante)&&(voisins==3)) {
@@ -41,7 +42,7 @@ fn exo2() {
         println!("{}",compteur)
 }
 //on vas maintenant travailler sur une grille
-
+//Écris une fonction exo3() qui compte le nombre total de cellules vivantes dans cette grille
 fn exo3tableau() {
     let grille = [
     [true, false, true, false],
@@ -60,7 +61,12 @@ fn exo3tableau() {
     println!("{}",nbrcel)
 }
 
-fn exo4tableau(){
+
+
+
+//renvoyer le nombre de cellules vivantes parmi les huit voisines de grille[i][j], sans compter la cellule elle-même.
+
+
         let grille = [
         [false, false, false, false, false, false, false],
         [false, true,  false, true,  false, true,  false],
@@ -101,5 +107,25 @@ if grille[i+1][j+1] {
     println!("{}",cmpt)
 }
 
-//prchaine étape fonction qui prend une grille et qui renvoie la grille au temps +1
+//prochaine étape fonction qui prend une grille et qui renvoie une grille au temps +1
+
+fn fctiteree(grille:[[bool;7];7])->  [[bool;7];7]  { 
+    let mut grille2 = [[false; 7]; 7];
+    for i in 1..grille.len() {
+        for j in 1..grille[i].len() {
+            
+                if ( (comptvoisine(i,j,grille)== 2)||(comptvoisine(i,j,grille)== 3))  && (grille[i][j]== true) {
+                    grille2[i][j]=true;
+                }
+                else if ((comptvoisine(i,j,grille)==3) && (grille[i][j]==false)) {
+                    grille2[i][j]=true;
+                    
+                }
+                
+            }
+ 
+        }
+        grille2
+    }
+
 
