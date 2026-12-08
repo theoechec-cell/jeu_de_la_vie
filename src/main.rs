@@ -1,9 +1,13 @@
+use crate::affichage::affiche;
+
 fn main() {
     exo1();
     exo2();
     exo3tableau();
-    exo4tableau();
-    fctiteree();
+    affiche(GRILLE1);
+    evolution(GRILLE1, 50);
+    
+
     let vivante = true;
     let voisins = 3;
     if ((vivante) && (voisins == 3 || voisins == 2)) || ((!vivante)&&(voisins==3)) {
@@ -67,18 +71,11 @@ fn exo3tableau() {
 //renvoyer le nombre de cellules vivantes parmi les huit voisines de grille[i][j], sans compter la cellule elle-même.
 
 
-        let grille = [
-        [false, false, false, false, false, false, false],
-        [false, true,  false, true,  false, true,  false],
-        [false, false, true,  true,  false, false, false],
-        [false, true,  true,  false, true,  false, false],
-        [false, false, true,  false, true,  true,  false],
-        [false, true,  false, false, true,  false, false],
-        [false, false, false, false, false, false, false],
-    ];
-   cmptvoisines(3,4,grille);
-}
-fn cmptvoisines(i:usize,j:usize,grille:[[bool;7];7]){
+        const GRILLE1:[[bool;15];15] = [[false; 15]; 15];
+    
+   
+
+fn cmptvoisines(i:usize,j:usize,grille:[[bool;15];15])-> i32{
     let mut cmpt=0;
     if grille[i-1][j-1] {
         cmpt+=1
@@ -104,20 +101,20 @@ if grille[i+1][j+1] {
     if grille[i][j-1] {
         cmpt+=1
     }
-    println!("{}",cmpt)
+    cmpt
 }
 
 //prochaine étape fonction qui prend une grille et qui renvoie une grille au temps +1
 
-fn fctiteree(grille:[[bool;7];7])->  [[bool;7];7]  { 
-    let mut grille2 = [[false; 7]; 7];
-    for i in 1..grille.len() {
-        for j in 1..grille[i].len() {
+fn fctiteree(grille:[[bool;15];15])->  [[bool;15];15]  { 
+    let mut grille2 = [[false; 15]; 15];
+    for i in 1..grille.len()-1 {
+        for j in 1..grille[i].len()-1 {
             
-                if ( (comptvoisine(i,j,grille)== 2)||(comptvoisine(i,j,grille)== 3))  && (grille[i][j]== true) {
+                if ( (cmptvoisines(i,j,grille)== 2)||(cmptvoisines(i,j,grille)== 3))  && (grille[i][j]== true) {
                     grille2[i][j]=true;
                 }
-                else if ((comptvoisine(i,j,grille)==3) && (grille[i][j]==false)) {
+                else if (cmptvoisines(i,j,grille)==3) && (grille[i][j]==false) {
                     grille2[i][j]=true;
                     
                 }
@@ -128,4 +125,36 @@ fn fctiteree(grille:[[bool;7];7])->  [[bool;7];7]  {
         grille2
     }
 
+
+
+
+mod affichage;
+
+// maintenant on fait faire de l'affichage
+fn evolution (grille:[[bool;15];15],iterations:u32){
+    
+    let mut cmpt=0;
+    let mut _grille_=grille;
+    //on modifie la grille vide pour faire apparaitre un symbol marrant
+    _grille_[9][10] = true;
+_grille_[9][11] = true;
+_grille_[10][9] = true;
+_grille_[10][10] = true;
+_grille_[11][10] = true;
+
+    loop {
+        if cmpt == iterations-1 {
+             break;
+        }
+        affiche(_grille_);
+        std::thread::sleep(std::time::Duration::from_millis(500));//attend histoire qu'on voit bien lagrille s'afficher dans le temrinal
+        _grille_=fctiteree(_grille_);
+        print!("\x1b[2J\x1b[H"); //efface le terminal
+        cmpt+=1;
+
+     
+    }
+    
+
+}
 
